@@ -44,6 +44,17 @@ import Testing
         #expect(json.contains(#""createdAt":"1970-01-01T00:00:00Z""#))
     }
 
+    @Test func contentComparisonIgnoresTimestamp() {
+        let a = SampleData.pairedSnapshot()
+        var b = a
+        b.generatedAt = a.generatedAt.addingTimeInterval(60)
+        #expect(a != b)
+        #expect(a.hasSameContent(as: b))
+        b.partner?.displayName = "Ela"
+        #expect(!a.hasSameContent(as: b))
+        #expect(!a.hasSameContent(as: nil))
+    }
+
     @Test func fallsBackToDeviceTimeZoneForUnknownIdentifier() {
         let snapshot = WidgetSnapshot(pairing: .paired, timeZoneIdentifier: "Mars/Olympus_Mons")
         #expect(snapshot.timeZone == .current)

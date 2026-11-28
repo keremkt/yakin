@@ -63,3 +63,9 @@ jobs:
       - run: supabase start -x realtime,studio,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta,imgproxy
       - run: supabase db lint --level warning
       - run: supabase test db
+      - name: LiveBackend integration test (supabase-swift against the local stack)
+        run: |
+          ANON_KEY=$(supabase status -o json | jq -r .ANON_KEY)
+          docker run --rm --network host -v "$PWD":/repo -w /repo/YakinKit \
+            -e YAKIN_INTEGRATION_URL=http://127.0.0.1:54321 -e YAKIN_INTEGRATION_ANON_KEY="$ANON_KEY" \
+            swift:6.2-noble swift test --filter LiveBackendIntegrationTests

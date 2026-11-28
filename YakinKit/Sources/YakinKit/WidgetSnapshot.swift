@@ -50,6 +50,14 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
         relationshipStart.map { DayCounter.daysTogether(since: $0, at: now, in: timeZone) }
     }
 
+    /// Equality ignoring `generatedAt`. Widget reloads are budgeted by the system, so writers
+    /// skip the reload when only the timestamp would change.
+    public func hasSameContent(as other: WidgetSnapshot?) -> Bool {
+        guard var other else { return false }
+        other.generatedAt = generatedAt
+        return self == other
+    }
+
     /// The neutral state used after signing out or ending the pairing.
     public static let empty = WidgetSnapshot(generatedAt: .distantPast, pairing: .unpaired)
 }
