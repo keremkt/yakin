@@ -1,0 +1,23 @@
+// Base.xcconfig — committed. Shared by every target and configuration.
+//
+// Personal values (team ID, bundle prefix, Supabase keys) go into Config.xcconfig,
+// which is git-ignored. Copy Config.example.xcconfig to Config.xcconfig to start.
+
+// Reverse-DNS prefix for all bundle IDs. Final IDs:
+//   app:            $(BUNDLE_ID_PREFIX).yakin
+//   widgets:        $(BUNDLE_ID_PREFIX).yakin.widgets
+//   notifications:  $(BUNDLE_ID_PREFIX).yakin.notification-service
+BUNDLE_ID_PREFIX = com.yakinapp
+
+DEVELOPMENT_TEAM =
+
+// Backend. Empty values are allowed: the app then runs in offline/demo mode.
+// Note: "//" starts a comment in xcconfig, so URLs are written as https:/$()/host.
+SUPABASE_URL =
+SUPABASE_ANON_KEY =
+
+// Derived identifiers (resolved lazily, so overriding BUNDLE_ID_PREFIX below is enough).
+YAKIN_APP_GROUP = group.$(BUNDLE_ID_PREFIX).yakin
+YAKIN_KEYCHAIN_GROUP = $(AppIdentifierPrefix)$(BUNDLE_ID_PREFIX).yakin.shared
+
+#include? "Config.xcconfig"

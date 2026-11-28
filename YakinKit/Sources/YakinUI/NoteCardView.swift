@@ -26,12 +26,24 @@ public struct NoteCardView: View {
     private let style: NoteStyle
     private let fillsContainer: Bool
     private let signature: String?
+    private let contentPadding: CGFloat
 
-    public init(text: String, style: NoteStyle = .default, signature: String? = nil, fillsContainer: Bool = false) {
+    /// - Parameters:
+    ///   - fillsContainer: stretch to the available space and draw no paper of its own
+    ///     (the caller provides it, e.g. as a widget container background).
+    ///   - contentPadding: inner padding; widgets pass 0 and use their content margins.
+    public init(
+        text: String,
+        style: NoteStyle = .default,
+        signature: String? = nil,
+        fillsContainer: Bool = false,
+        contentPadding: CGFloat = YakinSpacing.m
+    ) {
         self.text = text
         self.style = style
         self.signature = signature
         self.fillsContainer = fillsContainer
+        self.contentPadding = contentPadding
     }
 
     public var body: some View {
@@ -50,7 +62,7 @@ public struct NoteCardView: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
-        .padding(YakinSpacing.m)
+        .padding(contentPadding)
         .frame(maxWidth: .infinity, maxHeight: fillsContainer ? .infinity : nil, alignment: .topLeading)
         .background {
             if !fillsContainer {

@@ -1,0 +1,668 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02941DC2B48AB998061C3578 /* YakinNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D51E865B519A10A4E50DA9D9 /* YakinNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3FB4FC75B07FEA4601804F9B /* YakinUI in Frameworks */ = {isa = PBXBuildFile; productRef = FEB4BBAE82FC9FBB0603A7E5 /* YakinUI */; };
+		761A3726EDAD282D7C285F48 /* YakinWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 355523B454AD5FE345E476F3 /* YakinWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D262959ACD09DAAE218AB9D1 /* YakinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1C824F406017774B5910A852 /* YakinKit */; };
+		DCB4539DC1EF55F674EFABCB /* YakinKit in Frameworks */ = {isa = PBXBuildFile; productRef = D14E31D5BC09F6084F031EC3 /* YakinKit */; };
+		F6F723D3FB950E65F414870D /* YakinUI in Frameworks */ = {isa = PBXBuildFile; productRef = BCCFD24689248F929D1D2F88 /* YakinUI */; };
+		FB369C4DC598D9D48EFA6363 /* YakinKit in Frameworks */ = {isa = PBXBuildFile; productRef = B58CB10EA9792092C00F92B7 /* YakinKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5D898D38264A962D1BA612D0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30DE3CE2B42BBEE7FB240FC7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F10C1130F6AC27E08A2D3D7B;
+			remoteInfo = YakinNotificationService;
+		};
+		EB011E714F80D539739AA907 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30DE3CE2B42BBEE7FB240FC7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 499C755214CE2CA32030E4CC;
+			remoteInfo = YakinWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D3A184EE33589516DFD210A0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				761A3726EDAD282D7C285F48 /* YakinWidgets.appex in Embed Foundation Extensions */,
+				02941DC2B48AB998061C3578 /* YakinNotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		002245FCF3703C38CA66C126 /* YakinKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = YakinKit; path = YakinKit; sourceTree = SOURCE_ROOT; };
+		355523B454AD5FE345E476F3 /* YakinWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = YakinWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5569700B957D36923965D24D /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		AB6A811953186A16F7CEAE1D /* Yakin.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Yakin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D51E865B519A10A4E50DA9D9 /* YakinNotificationService.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = YakinNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3BC5DD411AD61C804638CAEB /* YakinWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = YakinWidgets;
+			sourceTree = "<group>";
+		};
+		5325061725F2B2CAF6796ED1 /* Yakin */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Yakin;
+			sourceTree = "<group>";
+		};
+		6DF5A9025DA0DDECFCE05F32 /* YakinNotificationService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = YakinNotificationService;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0C6805A8EFC34477D542029A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D262959ACD09DAAE218AB9D1 /* YakinKit in Frameworks */,
+				F6F723D3FB950E65F414870D /* YakinUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A9C61E387AD012AB9B4A3D7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB369C4DC598D9D48EFA6363 /* YakinKit in Frameworks */,
+				3FB4FC75B07FEA4601804F9B /* YakinUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E21183B56A491988BF754A3E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCB4539DC1EF55F674EFABCB /* YakinKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		28102A52E9CFDA212D92E28D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5569700B957D36923965D24D /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		DACCD975891D8B76206B2049 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB6A811953186A16F7CEAE1D /* Yakin.app */,
+				D51E865B519A10A4E50DA9D9 /* YakinNotificationService.appex */,
+				355523B454AD5FE345E476F3 /* YakinWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E9E0A8519FC5F62641D1FB11 = {
+			isa = PBXGroup;
+			children = (
+				28102A52E9CFDA212D92E28D /* Config */,
+				5325061725F2B2CAF6796ED1 /* Yakin */,
+				6DF5A9025DA0DDECFCE05F32 /* YakinNotificationService */,
+				3BC5DD411AD61C804638CAEB /* YakinWidgets */,
+				002245FCF3703C38CA66C126 /* YakinKit */,
+				DACCD975891D8B76206B2049 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		499C755214CE2CA32030E4CC /* YakinWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B91404C08FBF2492A5AE07DB /* Build configuration list for PBXNativeTarget "YakinWidgets" */;
+			buildPhases = (
+				1725D3799A9908C71872823C /* Sources */,
+				5BF2BDCFF4F61A4DC9D39A52 /* Resources */,
+				5A9C61E387AD012AB9B4A3D7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3BC5DD411AD61C804638CAEB /* YakinWidgets */,
+			);
+			name = YakinWidgets;
+			packageProductDependencies = (
+				B58CB10EA9792092C00F92B7 /* YakinKit */,
+				FEB4BBAE82FC9FBB0603A7E5 /* YakinUI */,
+			);
+			productName = YakinWidgets;
+			productReference = 355523B454AD5FE345E476F3 /* YakinWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		532BFF5D895EE30618EB6F84 /* Yakin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 153C4E73BACB6C5B35A22EB2 /* Build configuration list for PBXNativeTarget "Yakin" */;
+			buildPhases = (
+				30E6AAFB5939E60C2DEA783E /* Sources */,
+				F84F9EFE0FB01759DC403915 /* Resources */,
+				0C6805A8EFC34477D542029A /* Frameworks */,
+				D3A184EE33589516DFD210A0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3CDA9BCE19FDD47EA504F9A1 /* PBXTargetDependency */,
+				F753A03C4ECCBC7DA447683E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5325061725F2B2CAF6796ED1 /* Yakin */,
+			);
+			name = Yakin;
+			packageProductDependencies = (
+				1C824F406017774B5910A852 /* YakinKit */,
+				BCCFD24689248F929D1D2F88 /* YakinUI */,
+			);
+			productName = Yakin;
+			productReference = AB6A811953186A16F7CEAE1D /* Yakin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F10C1130F6AC27E08A2D3D7B /* YakinNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A2E257987C218542C53849C /* Build configuration list for PBXNativeTarget "YakinNotificationService" */;
+			buildPhases = (
+				C0CA04A631E928ACA79FA945 /* Sources */,
+				52D43C3839A1DEEE9702C023 /* Resources */,
+				E21183B56A491988BF754A3E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6DF5A9025DA0DDECFCE05F32 /* YakinNotificationService */,
+			);
+			name = YakinNotificationService;
+			packageProductDependencies = (
+				D14E31D5BC09F6084F031EC3 /* YakinKit */,
+			);
+			productName = YakinNotificationService;
+			productReference = D51E865B519A10A4E50DA9D9 /* YakinNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		30DE3CE2B42BBEE7FB240FC7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					499C755214CE2CA32030E4CC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					532BFF5D895EE30618EB6F84 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F10C1130F6AC27E08A2D3D7B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F58D29CEBC6FAF1C94DD5F64 /* Build configuration list for PBXProject "Yakin" */;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				tr,
+			);
+			mainGroup = E9E0A8519FC5F62641D1FB11;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				50B46BB95EC02BE54F8363CB /* XCLocalSwiftPackageReference "YakinKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DACCD975891D8B76206B2049 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				532BFF5D895EE30618EB6F84 /* Yakin */,
+				499C755214CE2CA32030E4CC /* YakinWidgets */,
+				F10C1130F6AC27E08A2D3D7B /* YakinNotificationService */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		52D43C3839A1DEEE9702C023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF2BDCFF4F61A4DC9D39A52 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F84F9EFE0FB01759DC403915 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1725D3799A9908C71872823C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30E6AAFB5939E60C2DEA783E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0CA04A631E928ACA79FA945 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3CDA9BCE19FDD47EA504F9A1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 499C755214CE2CA32030E4CC /* YakinWidgets */;
+			targetProxy = EB011E714F80D539739AA907 /* PBXContainerItemProxy */;
+		};
+		F753A03C4ECCBC7DA447683E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F10C1130F6AC27E08A2D3D7B /* YakinNotificationService */;
+			targetProxy = 5D898D38264A962D1BA612D0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		19C68BAE222E433652930A45 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Yakin/Yakin.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Yakin/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin";
+				PRODUCT_NAME = Yakin;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		38AADE813AFAF4EB546BA1FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/YakinWidgets/YakinWidgets.entitlements;
+				INFOPLIST_FILE = Config/YakinWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin.widgets";
+				PRODUCT_NAME = YakinWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		42C7344EB03F2ABDA35EAF58 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5569700B957D36923965D24D /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8EE75ABCA993810096E3A2B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Yakin/Yakin.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Yakin/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin";
+				PRODUCT_NAME = Yakin;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9D6EE37D5AB2E675342E6D35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5569700B957D36923965D24D /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B6F75C093C282A796B2C4308 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/YakinWidgets/YakinWidgets.entitlements;
+				INFOPLIST_FILE = Config/YakinWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin.widgets";
+				PRODUCT_NAME = YakinWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C731CB36BCCC71BBBFF151DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/YakinNotificationService/YakinNotificationService.entitlements;
+				INFOPLIST_FILE = Config/YakinNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin.notification-service";
+				PRODUCT_NAME = YakinNotificationService;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DC2A89EFB614FF22A0FC0B52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/YakinNotificationService/YakinNotificationService.entitlements;
+				INFOPLIST_FILE = Config/YakinNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).yakin.notification-service";
+				PRODUCT_NAME = YakinNotificationService;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		153C4E73BACB6C5B35A22EB2 /* Build configuration list for PBXNativeTarget "Yakin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19C68BAE222E433652930A45 /* Debug */,
+				8EE75ABCA993810096E3A2B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7A2E257987C218542C53849C /* Build configuration list for PBXNativeTarget "YakinNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC2A89EFB614FF22A0FC0B52 /* Debug */,
+				C731CB36BCCC71BBBFF151DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B91404C08FBF2492A5AE07DB /* Build configuration list for PBXNativeTarget "YakinWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38AADE813AFAF4EB546BA1FB /* Debug */,
+				B6F75C093C282A796B2C4308 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F58D29CEBC6FAF1C94DD5F64 /* Build configuration list for PBXProject "Yakin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42C7344EB03F2ABDA35EAF58 /* Debug */,
+				9D6EE37D5AB2E675342E6D35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		50B46BB95EC02BE54F8363CB /* XCLocalSwiftPackageReference "YakinKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = YakinKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1C824F406017774B5910A852 /* YakinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinKit;
+		};
+		B58CB10EA9792092C00F92B7 /* YakinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinKit;
+		};
+		BCCFD24689248F929D1D2F88 /* YakinUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinUI;
+		};
+		D14E31D5BC09F6084F031EC3 /* YakinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinKit;
+		};
+		FEB4BBAE82FC9FBB0603A7E5 /* YakinUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 30DE3CE2B42BBEE7FB240FC7 /* Project object */;
+}

@@ -1,0 +1,194 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "widget.daysTogether %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birlikte %lld gün"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Together for %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Together for %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "widget.doodle.pending %@": {
+      "extractionState": "manual",
+      "comment": "Shown until the thumbnail is downloaded",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bir çizim gönderdi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sent a doodle"
+          }
+        }
+      }
+    },
+    "widget.empty.noPosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz bir şey yok. İlk fotoğrafı sen gönder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here yet. Send the first photo."
+          }
+        }
+      }
+    },
+    "widget.empty.unpaired": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sevgilini davet et, gönderdikleri burada belirsin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite your partner and what they send will appear here."
+          }
+        }
+      }
+    },
+    "widget.empty.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sevgilin bekleniyor…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your partner…"
+          }
+        }
+      }
+    },
+    "widget.partner.description": {
+      "extractionState": "manual",
+      "comment": "Widget gallery description",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sevgilinin gönderdiği son fotoğraf ya da not."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The latest photo or note from your partner."
+          }
+        }
+      }
+    },
+    "widget.partner.name": {
+      "extractionState": "manual",
+      "comment": "Widget gallery title",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sevgilinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your partner"
+          }
+        }
+      }
+    },
+    "widget.photo.accessibility %@": {
+      "extractionState": "manual",
+      "comment": "VoiceOver label",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarafından gönderilen fotoğraf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo from %@"
+          }
+        }
+      }
+    },
+    "widget.photo.pending %@": {
+      "extractionState": "manual",
+      "comment": "Shown until the thumbnail is downloaded",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bir fotoğraf gönderdi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sent a photo"
+          }
+        }
+      }
+    },
+    "widget.placeholder.note": {
+      "extractionState": "manual",
+      "comment": "Sample note in the widget gallery",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün seni çok özledim 🌙"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed you today 🌙"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
