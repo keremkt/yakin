@@ -1,0 +1,1 @@
+-- Local development seed. Intentionally empty: tests create their own users.
