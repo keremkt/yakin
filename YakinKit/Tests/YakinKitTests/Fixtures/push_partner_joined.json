@@ -1,0 +1,21 @@
+{
+  "aps": {
+    "alert": {
+      "loc-key": "push.partnerJoined",
+      "loc-args": [
+        "Elif"
+      ]
+    },
+    "sound": "default",
+    "mutable-content": 1
+  },
+  "yakin": {
+    "v": 1,
+    "type": "partner_joined",
+    "couple_id": "20000000-0000-0000-0000-000000000002",
+    "partner": {
+      "id": "30000000-0000-0000-0000-000000000003",
+      "name": "Elif"
+    }
+  }
+}

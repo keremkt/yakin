@@ -39,6 +39,18 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
 
+  edge-functions:
+    name: Edge Function tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno lint supabase/functions
+      - run: deno check supabase/functions/*/index.ts
+      - run: deno test --allow-read supabase/functions/tests
+
   supabase:
     name: Database tests
     runs-on: ubuntu-latest

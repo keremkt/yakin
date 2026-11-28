@@ -55,12 +55,12 @@ $$, '42501', null, 'cannot upload someone else''s avatar');
 
 -- B reads ---------------------------------------------------------------------
 set local request.jwt.claims = '{"sub":"bbbbbbbb-0000-0000-0000-000000000000","role":"authenticated"}';
-select is((select count(*)::int from storage.objects where bucket_id = 'media' and name like 'couples/%'), 1, 'partner sees couple media');
+select is((select count(*)::int from storage.objects where bucket_id = 'media' and name like 'couples/' || (select value from ctx where key = 'couple') || '/%'), 1, 'partner sees couple media');
 select is((select count(*)::int from storage.objects where name = 'users/aaaaaaaa-0000-0000-0000-000000000000/avatar.jpg'), 1, 'partner sees avatar');
 
-delete from storage.objects where bucket_id = 'media' and name like 'couples/%';
+delete from storage.objects where bucket_id = 'media' and name like 'couples/' || (select value from ctx where key = 'couple') || '/%';
 reset role;
-select is((select count(*)::int from storage.objects where name like 'couples/%'), 1, 'partner cannot delete the uploader''s file');
+select is((select count(*)::int from storage.objects where name like 'couples/' || (select value from ctx where key = 'couple') || '/%'), 1, 'partner cannot delete the uploader''s file');
 set local role authenticated;
 
 -- C sees nothing --------------------------------------------------------------
@@ -76,9 +76,9 @@ reset role;
 -- Uploader deletes ------------------------------------------------------------
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-0000-0000-000000000000","role":"authenticated"}';
-delete from storage.objects where bucket_id = 'media' and name like 'couples/%';
+delete from storage.objects where bucket_id = 'media' and name like 'couples/' || (select value from ctx where key = 'couple') || '/%';
 reset role;
-select is((select count(*)::int from storage.objects where name like 'couples/%'), 0, 'uploader deletes own file');
+select is((select count(*)::int from storage.objects where name like 'couples/' || (select value from ctx where key = 'couple') || '/%'), 0, 'uploader deletes own file');
 
 select * from finish();
 rollback;
