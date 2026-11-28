@@ -460,7 +460,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 
 **Doğrulanamayanlar (bu ortamda Xcode yok)**
 - Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi. İlk derlemede çıkabilecek küçük hatalar Faz 1 başında düzeltilecek.
-- `glassEffect(_:in:)`, `Glass.regular.interactive()` ve `widgetAccentedRenderingMode(_:)` Apple dokümanından doğrulandı. `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
+- `glassEffect(_:in:)` (iOS 26) ve `Image.widgetAccentedRenderingMode(_:)` (iOS 18) Apple dokümanında var. `Glass.regular.interactive()` ayrıca doğrulanmadı; ilk derlemede kontrol edilecek (`DesignSystem/Glass.swift`). `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
 - Uygulama ikonu yer tutucudur (krem kalp, nar kırmızısı). Asıl katmanlı ikon Faz 5'te.
 
 **Açık kararlar / bekleyen sorular:**
