@@ -118,14 +118,41 @@ public struct AppGroupStore: Sendable {
         }
     }
 
+    // MARK: - Widget push token (iOS 26+)
+
+    /// The WidgetKit push token arrives in the widget extension, which has no backend session.
+    /// It is parked here and the app registers it with the next device registration.
+    public var widgetPushTokenURL: URL { widgetDirectory.appendingPathComponent("widget-push-token") }
+
+    public func saveWidgetPushToken(_ token: Data) throws {
+        try ensureDirectory(widgetDirectory)
+        try Data(token.hexString.utf8).write(to: widgetPushTokenURL, options: Self.writeOptions)
+    }
+
+    /// Hex-encoded token, or nil when none was received yet.
+    public func loadWidgetPushToken() -> String? {
+        guard let data = try? Data(contentsOf: widgetPushTokenURL) else { return nil }
+        let token = String(decoding: data, as: UTF8.self)
+        return token.isEmpty ? nil : token
+    }
+
     // MARK: - Reset
 
-    /// Removes all widget data (sign-out, account deletion, ending the pairing).
+    /// Removes all widget data (sign-out, account deletion). The widget push token is kept
+    /// only by `resetForUnpairing()`, since it belongs to the device, not the account.
     public func removeAll() throws {
         let fileManager = FileManager.default
         if fileManager.fileExists(atPath: widgetDirectory.path) {
             try fileManager.removeItem(at: widgetDirectory)
         }
+    }
+
+    /// Ending the pairing: back to the neutral state, keeping the device's widget push token.
+    public func resetForUnpairing(me: Member?) throws {
+        let token = loadWidgetPushToken()
+        try removeAll()
+        try saveSnapshot(WidgetSnapshot(pairing: .unpaired, me: me))
+        if let token, let data = Data(hexString: token) { try saveWidgetPushToken(data) }
     }
 
     // MARK: - Private

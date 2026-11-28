@@ -18,7 +18,12 @@ let package = Package(
     targets: [
         .target(name: "YakinKit"),
         .target(name: "YakinUI", dependencies: ["YakinKit"]),
-        .testTarget(name: "YakinKitTests", dependencies: ["YakinKit"]),
+        .testTarget(
+            name: "YakinKitTests",
+            dependencies: ["YakinKit"],
+            // Push payloads shared with supabase/functions/tests (contract tests).
+            resources: [.copy("Fixtures")]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
