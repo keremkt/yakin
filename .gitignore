@@ -1,0 +1,39 @@
+# Secrets (never commit)
+Config/Config.xcconfig
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved.bak
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+
+# Node / web
+node_modules/
+.vercel/
+.netlify/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
