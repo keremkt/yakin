@@ -245,12 +245,12 @@ Ayarlar'da çift onaylı bir akış. "Anıları indir" seçeneği sunulur, ardı
 ### Faz 0: Altyapı
 **Amaç:** Projenin iskeleti ve tasarım sistemi.
 
-- [ ] Xcode projesi, 3 target ve `YakinKit` paketi. App Group ve Keychain sharing ayarları.
-- [ ] `Config.xcconfig` yapısı ve `.gitignore`
-- [ ] DesignSystem: renk token'ları, tipografi, temel bileşenler (PrimaryButton, Card, NoteCard, GlassBar ve iOS 18 yedeği), haptik yardımcıları
-- [ ] Supabase CLI ile `supabase/` klasörü, Faz 1 tablolarının migration'ları ve RLS politikaları
-- [ ] `AppGroupStore` ve `WidgetSnapshot` modeli, unit testleriyle birlikte
-- [ ] Boş bir widget'ın App Group'tan veri okuyup gösterdiğini kanıtlayan basit demo
+- [x] Xcode projesi, 3 target ve `YakinKit` paketi. App Group ve Keychain sharing ayarları.
+- [x] `Config.xcconfig` yapısı ve `.gitignore`
+- [x] DesignSystem: renk token'ları, tipografi, temel bileşenler (PrimaryButton, Card, NoteCard, GlassBar ve iOS 18 yedeği), haptik yardımcıları
+- [x] Supabase CLI ile `supabase/` klasörü, Faz 1 tablolarının migration'ları ve RLS politikaları
+- [x] `AppGroupStore` ve `WidgetSnapshot` modeli, unit testleriyle birlikte
+- [x] Boş bir widget'ın App Group'tan veri okuyup gösterdiğini kanıtlayan basit demo
 
 **Kabul kriterleri:** Proje derleniyor. Uygulama App Group'a test verisi yazınca widget bu veriyi gösteriyor.
 
@@ -432,14 +432,38 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 
 | Faz | Durum | Tarih | Notlar |
 |---|---|---|---|
-| Faz 0: Altyapı | ⬜ Başlanmadı | | |
+| Faz 0: Altyapı | 🟡 Kod tamam, Mac'te derleme ve cihaz testi bekliyor | 2026-11-28 | Aşağıdaki Faz 0 notlarına bak |
 | Faz 1: Çekirdek döngü | ⬜ Başlanmadı | | |
 | Faz 2: Bağ ve alışkanlık | ⬜ Başlanmadı | | |
 | Faz 3: Viral motor | ⬜ Başlanmadı | | |
 | Faz 4: Gelir | ⬜ Başlanmadı | | |
 | Faz 5: Cila ve lansman | ⬜ Başlanmadı | | |
 
+### Faz 0 notları
+
+**Yapılanlar**
+- `project.yml` (XcodeGen) → `Yakin.xcodeproj`: `Yakin`, `YakinWidgets`, `YakinNotificationService` target'ları, synchronized folder'lar, Swift 6 + strict concurrency, iOS 18.
+- `Config/Base.xcconfig` + git'e girmeyen `Config/Config.xcconfig`. Değerler Info.plist üzerinden koda gelir (`AppConfiguration`).
+- App Group (`group.$(BUNDLE_ID_PREFIX).yakin`) ve Keychain sharing (`$(AppIdentifierPrefix)$(BUNDLE_ID_PREFIX).yakin.shared`) üç target'ta da açık.
+- `YakinKit`: `WidgetSnapshot`, `AppGroupStore`, `LocalDate`, `DayCounter`, `WidgetRefreshSchedule`, `AppConfiguration`, `SampleData`. 38 Swift Testing testi (Linux'ta geçti).
+- `YakinUI` (pakette): renk token'ları, tipografi, boşluk/köşe token'ları, `NoteCardView`. Uygulamadaki `DesignSystem/`: `PrimaryButton`, `Card`, `GlassBar` + `yakinGlass` (iOS 26 `glassEffect`, iOS 18–25 `.ultraThinMaterial`), Core Haptics kalp atışı.
+- Partner widget'ı (small/medium/large): App Group'tan okur, fotoğraf accented modda tam renkli (`widgetAccentedRenderingMode(.fullColor)`), ImageIO ile küçültülmüş görsel, tasarlanmış boş durumlar, "2 dk önce" etiketi için zamanlı timeline girdileri.
+- Uygulamada "Widget demosu" ve "Tasarım sistemi" geliştirici ekranları (Faz 1'de onboarding ve 3 sekme ile değişecek).
+- Supabase: Faz 1 tabloları, RLS, kolon bazlı yetkiler, `create_invite` / `accept_invite` / `register_device` RPC'leri, private `media` bucket politikaları. 99 pgTAP testi ve `db lint` temiz; yerel API üzerinden uçtan uca duman testi geçti.
+- GitHub Actions: Linux'ta YakinKit testleri, macOS'ta iOS derlemesi, Supabase testleri.
+
+**Veri modelinde bilinçli sapmalar (§4.4'e göre)**
+- `couples.status` için `pending` durumu eklendi: davet eden kişinin çifti partner gelmeden oluşur, böylece başlangıç tarihi ve gün sayacı bekleme ekranında çalışır.
+- `invites.couple_id` eklendi. `devices` tablosunda `id`, benzersiz `apns_token` ve `apns_environment` (sandbox/production) var.
+- Not metni `posts.caption` alanında tutulur (not için 1–280, fotoğraf altyazısı için en fazla 40 karakter).
+- Gün sayacında başlangıç günü 0. gündür. "Birlikte 1 gün" ertesi gün görünür. Değiştirmek istersen tek yer: `DayCounter.daysTogether`.
+
+**Doğrulanamayanlar (bu ortamda Xcode yok)**
+- Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi. İlk derlemede çıkabilecek küçük hatalar Faz 1 başında düzeltilecek.
+- `glassEffect(_:in:)`, `Glass.regular.interactive()` ve `widgetAccentedRenderingMode(_:)` Apple dokümanından doğrulandı. `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
+- Uygulama ikonu yer tutucudur (krem kalp, nar kırmızısı). Asıl katmanlı ikon Faz 5'te.
+
 **Açık kararlar / bekleyen sorular:**
-- Uygulamanın kesin adı ve bundle ID
+- Uygulamanın kesin adı ve bundle ID (şimdilik `BUNDLE_ID_PREFIX = com.yakinapp`)
 - Fiyatlandırma (TR ve ABD)
 - Alan adı
