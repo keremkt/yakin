@@ -432,7 +432,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 
 | Faz | Durum | Tarih | Notlar |
 |---|---|---|---|
-| Faz 0: Altyapı | 🟡 Kod tamam, Mac'te derleme ve cihaz testi bekliyor | 2026-11-28 | Aşağıdaki Faz 0 notlarına bak |
+| Faz 0: Altyapı | 🟡 CI'da derleniyor, cihazda widget demosu bekliyor | 2026-11-29 | Aşağıdaki Faz 0 notlarına bak |
 | Faz 1: Çekirdek döngü | 🟡 Kod tamam, iki cihazla kabul testi bekliyor | 2026-11-29 | Aşağıdaki Faz 1 notlarına bak |
 | Faz 2: Bağ ve alışkanlık | ⬜ Başlanmadı | | |
 | Faz 3: Viral motor | ⬜ Başlanmadı | | |
@@ -459,8 +459,8 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 - Gün sayacında başlangıç günü 0. gündür. "Birlikte 1 gün" ertesi gün görünür. Değiştirmek istersen tek yer: `DayCounter.daysTogether`.
 
 **Doğrulanamayanlar (bu ortamda Xcode yok)**
-- Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi. İlk derlemede çıkabilecek küçük hatalar Faz 1 başında düzeltilecek.
-- `glassEffect(_:in:)` (iOS 26) ve `Image.widgetAccentedRenderingMode(_:)` (iOS 18) Apple dokümanında var. `Glass.regular.interactive()` ayrıca doğrulanmadı; ilk derlemede kontrol edilecek (`DesignSystem/Glass.swift`). `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
+- ~~Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi.~~ 2026-11-29: GitHub Actions'ta Xcode 26.6 (iOS 26.5 SDK) ile derleniyor, uyarı yok.
+- `glassEffect(_:in:)` (iOS 26) ve `Image.widgetAccentedRenderingMode(_:)` (iOS 18) Apple dokümanında var. `Glass.interactive(_:)` dokümanda var ve derleniyor. `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
 - Uygulama ikonu yer tutucudur (krem kalp, nar kırmızısı). Asıl katmanlı ikon Faz 5'te.
 
 ### Faz 1 notları
@@ -478,8 +478,10 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 - **Partner bekleme ekranı:** Realtime yerine 5 sn'lik yoklama ve "katıldı" push'u kullanılıyor.
 - **App Store linki:** `APP_STORE_URL` boşken davet mesajı yalnızca kodu içeriyor.
 
-**Doğrulanamayanlar (bu ortamda Xcode yok)**
-- SwiftUI ekranları, widget'lar ve NSE Apple SDK'sı ile derlenmedi. Paketlerdeki tüm mantık Linux'ta derlenip test edildi.
+**Doğrulama durumu**
+- Repo: github.com/keremkt/yakin (private). CI'daki 4 işin hepsi yeşil: Linux Swift testleri; macOS'ta iOS derlemesi (uygulama, widget'lar ve NSE; Xcode 26.6) ve YakinKit testleri; pgTAP ve `LiveBackend` entegrasyon testi; Deno testleri.
+- İlk CI çalışmalarında bulunup düzeltilenler: sayfalama imlecinde milisaniye yuvarlaması (tekrar eden anılar), sayısız çoğul string'i reddeden Xcode kuralı, PhotosPicker etiketinde actor izolasyonu.
+- Gerçek cihazda henüz çalıştırılmadı: kamera, push, widget güncellemesi ve Apple ile giriş bekliyor.
 - Doğrulanan API'ler: `WidgetPushHandler.pushTokenDidChange(_:widgets:)`, `.pushHandler(_:)` ve widget push başlıkları. `WidgetBundleBuilder`'da if/else olmadığı için iOS 26 seçimi giriş noktasında yapılıyor.
 
 **Açık kararlar / bekleyen sorular:**
