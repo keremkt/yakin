@@ -194,6 +194,7 @@ schemes:
       gatherCoverageData: true
       targets:
         - package: YakinKit/YakinKitTests
+        - package: YakinKit/YakinFeaturesTests
     profile:
       config: Release
     archive:

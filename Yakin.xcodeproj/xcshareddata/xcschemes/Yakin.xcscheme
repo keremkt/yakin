@@ -52,6 +52,17 @@
                ReferencedContainer = "container:YakinKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "YakinFeaturesTests"
+               BuildableName = "YakinFeaturesTests"
+               BlueprintName = "YakinFeaturesTests"
+               ReferencedContainer = "container:YakinKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
