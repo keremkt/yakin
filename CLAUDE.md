@@ -458,7 +458,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 - Not metni `posts.caption` alanında tutulur (not için 1–280, fotoğraf altyazısı için en fazla 40 karakter).
 - Gün sayacında başlangıç günü 0. gündür. "Birlikte 1 gün" ertesi gün görünür. Değiştirmek istersen tek yer: `DayCounter.daysTogether`.
 
-**Doğrulanamayanlar (bu ortamda Xcode yok)**
+**Doğrulama notları**
 - ~~Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi.~~ 2026-11-29: GitHub Actions'ta Xcode 26.6 (iOS 26.5 SDK) ile derleniyor, uyarı yok.
 - `glassEffect(_:in:)` (iOS 26) ve `Image.widgetAccentedRenderingMode(_:)` (iOS 18) Apple dokümanında var. `Glass.interactive(_:)` dokümanda var ve derleniyor. `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
 - Uygulama ikonu yer tutucudur (krem kalp, nar kırmızısı). Asıl katmanlı ikon Faz 5'te.
@@ -480,7 +480,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 
 **Doğrulama durumu**
 - Repo: github.com/keremkt/yakin (private). CI'daki 4 işin hepsi yeşil: Linux Swift testleri; macOS'ta iOS derlemesi (uygulama, widget'lar ve NSE; Xcode 26.6) ve YakinKit testleri; pgTAP ve `LiveBackend` entegrasyon testi; Deno testleri.
-- İlk CI çalışmalarında bulunup düzeltilenler: sayfalama imlecinde milisaniye yuvarlaması (tekrar eden anılar), sayısız çoğul string'i reddeden Xcode kuralı, PhotosPicker etiketinde actor izolasyonu.
+- İlk CI çalışmalarında bulunup düzeltilenler: sayfalama imlecinde milisaniye yuvarlaması (tekrar eden anılar), içinde sayı geçmeyen çoğul string'leri reddeden Xcode kuralı, PhotosPicker etiketinde actor izolasyonu.
 - Gerçek cihazda henüz çalıştırılmadı: kamera, push, widget güncellemesi ve Apple ile giriş bekliyor.
 - Doğrulanan API'ler: `WidgetPushHandler.pushTokenDidChange(_:widgets:)`, `.pushHandler(_:)` ve widget push başlıkları. `WidgetBundleBuilder`'da if/else olmadığı için iOS 26 seçimi giriş noktasında yapılıyor.
 
