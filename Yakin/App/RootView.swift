@@ -1,64 +1,96 @@
 import SwiftUI
+import YakinFeatures
 import YakinKit
 import YakinUI
 
-/// Phase 0 root: entry points to the developer screens.
-/// Replaced by onboarding and the three-tab layout in Phase 1.
+/// Chooses the screen from the session phase and the onboarding progress.
 struct RootView: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(SessionModel.self) private var session
+    @State private var progress = OnboardingProgressStore()
+    @State private var celebrationTrigger = 0
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    VStack(alignment: .leading, spacing: YakinSpacing.xs) {
-                        Text("app.name")
-                            .font(YakinFont.largeTitle)
-                            .foregroundStyle(YakinColor.textPrimary)
-                        Text("app.tagline")
-                            .font(YakinFont.body)
-                            .foregroundStyle(YakinColor.textSecondary)
-                    }
-                    .padding(.vertical, YakinSpacing.xs)
-                }
-                .listRowBackground(Color.clear)
+        @Bindable var session = session
+        ZStack {
+            content
+                .transition(.opacity)
+            Celebration(trigger: celebrationTrigger)
+                .ignoresSafeArea()
+        }
+        .animation(.spring(duration: 0.4), value: screenKey)
+        .task { await session.refresh() }
+        .onChange(of: isPaired) { wasPaired, nowPaired in
+            if !wasPaired && nowPaired { celebrationTrigger += 1 }
+        }
+        .errorAlert($session.errorKey)
+    }
 
-                Section("root.section.developer") {
-                    NavigationLink("root.widgetDemo") { WidgetDemoView() }
-                    NavigationLink("root.designSystem") { DesignSystemGalleryView() }
-                }
+    private var isPaired: Bool {
+        if case .paired = session.phase { return true }
+        return false
+    }
 
-                Section("root.section.status") {
-                    statusRow(
-                        "root.status.appGroup",
-                        isOK: environment.store != nil
-                    )
-                    statusRow(
-                        "root.status.backend",
-                        isOK: environment.configuration?.isBackendConfigured == true
-                    )
-                    if let problem = environment.setupProblem {
-                        Text(verbatim: problem)
-                            .font(YakinFont.footnote)
-                            .foregroundStyle(YakinColor.accent)
-                    }
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background(YakinColor.bg)
+    private var onboardingStep: OnboardingStep {
+        OnboardingStep.current(phase: session.phase, progress: progress.progress)
+    }
+
+    /// Changes whenever the visible screen changes (drives the transition).
+    private var screenKey: String {
+        switch session.phase {
+        case .loading: "loading"
+        case .signedOut: "signedOut"
+        case .needsProfile: "name"
+        case .pairing, .paired: "\(isPaired)-\(onboardingStep)"
         }
     }
 
-    private func statusRow(_ title: LocalizedStringKey, isOK: Bool) -> some View {
-        LabeledContent(title) {
-            Image(systemName: isOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(isOK ? YakinColor.success : YakinColor.accent)
-                .accessibilityLabel(isOK ? Text("common.ok") : Text("common.missing"))
+    @ViewBuilder
+    private var content: some View {
+        switch session.phase {
+        case .loading:
+            LaunchView()
+        case .signedOut:
+            WelcomeView()
+        case .needsProfile:
+            NameStepView()
+        case .pairing, .paired:
+            switch onboardingStep {
+            case .pair:
+                PairView()
+            case .startDate:
+                StartDateView(onFinish: { progress.markStartDateHandled() })
+            case .notifications:
+                NotificationPermissionView(onFinish: { progress.markNotificationsHandled() })
+            case .widgetGuide:
+                WidgetGuideView(onFinish: { progress.markWidgetGuideHandled() })
+            case .done:
+                if isPaired { MainTabView() } else { WaitingView() }
+            }
         }
     }
 }
 
-#Preview {
-    RootView()
-        .environment(AppEnvironment.preview())
+/// Shown for the first refresh after launch.
+private struct LaunchView: View {
+    var body: some View {
+        ProgressView()
+            .controlSize(.large)
+            .yakinScreen()
+    }
+}
+
+#Preview("Signed out") {
+    let environment = AppEnvironment.preview(.signedOut)
+    RootView().environment(environment).environment(environment.session).environment(environment.router)
+}
+
+#Preview("Waiting") {
+    let environment = AppEnvironment.preview(.waiting)
+    RootView().environment(environment).environment(environment.session).environment(environment.router)
+}
+
+#Preview("Paired") {
+    let environment = AppEnvironment.preview(.paired)
+    RootView().environment(environment).environment(environment.session).environment(environment.router)
 }

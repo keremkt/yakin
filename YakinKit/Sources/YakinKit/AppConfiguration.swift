@@ -17,6 +17,7 @@ public struct AppConfiguration: Sendable, Equatable {
         public static let keychainAccessGroup = "YakinKeychainAccessGroup"
         public static let supabaseURL = "YakinSupabaseURL"
         public static let supabaseAnonKey = "YakinSupabaseAnonKey"
+        public static let appStoreURL = "YakinAppStoreURL"
     }
 
     public var appGroupIdentifier: String
@@ -24,12 +25,15 @@ public struct AppConfiguration: Sendable, Equatable {
     /// `nil` until `Config.xcconfig` is filled in. Features that need the backend check this.
     public var supabaseURL: URL?
     public var supabaseAnonKey: String?
+    /// App Store page for invite messages; nil until the app is listed.
+    public var appStoreURL: URL?
 
-    public init(appGroupIdentifier: String, keychainAccessGroup: String, supabaseURL: URL?, supabaseAnonKey: String?) {
+    public init(appGroupIdentifier: String, keychainAccessGroup: String, supabaseURL: URL?, supabaseAnonKey: String?, appStoreURL: URL? = nil) {
         self.appGroupIdentifier = appGroupIdentifier
         self.keychainAccessGroup = keychainAccessGroup
         self.supabaseURL = supabaseURL
         self.supabaseAnonKey = supabaseAnonKey
+        self.appStoreURL = appStoreURL
     }
 
     /// Builds the configuration from an Info.plist dictionary.
@@ -53,6 +57,7 @@ public struct AppConfiguration: Sendable, Equatable {
             supabaseURL = nil
         }
         supabaseAnonKey = Self.nonEmptyString(infoDictionary[Key.supabaseAnonKey])
+        appStoreURL = Self.nonEmptyString(infoDictionary[Key.appStoreURL]).flatMap(URL.init(string:))
     }
 
     /// Reads the configuration of the running target (app or extension).

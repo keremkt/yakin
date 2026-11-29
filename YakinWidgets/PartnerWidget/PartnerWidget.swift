@@ -6,6 +6,10 @@ import YakinKit
 /// Home screen widget showing the partner's latest photo, note or doodle.
 struct PartnerWidget: Widget {
     var body: some WidgetConfiguration {
+        Self.configuration()
+    }
+
+    static func configuration() -> some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKind.partner, provider: PartnerTimelineProvider()) { entry in
             PartnerWidgetView(entry: entry)
         }
@@ -14,6 +18,15 @@ struct PartnerWidget: Widget {
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         // Photos run edge to edge; text states add their own padding.
         .contentMarginsDisabled()
+    }
+}
+
+/// Same widget with WidgetKit push updates (iOS 26+).
+@available(iOS 26.0, *)
+struct PartnerWidgetWithPush: Widget {
+    var body: some WidgetConfiguration {
+        PartnerWidget.configuration()
+            .pushHandler(YakinWidgetPushHandler.self)
     }
 }
 

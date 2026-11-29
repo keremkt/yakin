@@ -13,6 +13,7 @@ struct PartnerWidgetView: View {
     var body: some View {
         content
             .containerBackground(for: .widget) { background }
+            .widgetURL(entry.post.map { DeepLink.post($0.id) } ?? DeepLink.camera)
     }
 
     // MARK: - States

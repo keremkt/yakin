@@ -52,3 +52,14 @@ import Testing
         #expect(next == (try instant("2025-03-10T04:00:00Z")))
     }
 }
+
+@Suite struct DeepLinkTests {
+    @Test func roundTrips() {
+        let id = UUID()
+        #expect(DeepLink.destination(of: DeepLink.post(id)) == .post(id))
+        #expect(DeepLink.destination(of: DeepLink.camera) == .camera)
+        #expect(DeepLink.destination(of: DeepLink.memories) == .memories)
+        #expect(DeepLink.destination(of: URL(string: "https://example.com/post/x")!) == nil)
+        #expect(DeepLink.destination(of: URL(string: "yakin://post/not-a-uuid")!) == nil)
+    }
+}

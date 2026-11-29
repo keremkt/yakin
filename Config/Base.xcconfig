@@ -16,6 +16,9 @@ DEVELOPMENT_TEAM =
 SUPABASE_URL =
 SUPABASE_ANON_KEY =
 
+// App Store page for invite messages, e.g. https:/$()/apps.apple.com/app/id1234567890 (empty until listed).
+APP_STORE_URL =
+
 // Derived identifiers (resolved lazily, so overriding BUNDLE_ID_PREFIX below is enough).
 YAKIN_APP_GROUP = group.$(BUNDLE_ID_PREFIX).yakin
 YAKIN_KEYCHAIN_GROUP = $(AppIdentifierPrefix)$(BUNDLE_ID_PREFIX).yakin.shared

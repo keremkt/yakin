@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		02941DC2B48AB998061C3578 /* YakinNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D51E865B519A10A4E50DA9D9 /* YakinNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3FB4FC75B07FEA4601804F9B /* YakinUI in Frameworks */ = {isa = PBXBuildFile; productRef = FEB4BBAE82FC9FBB0603A7E5 /* YakinUI */; };
+		6DA0FC5A63D2EDB3F9734BF9 /* YakinFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4516EFED6148EB02662F68 /* YakinFeatures */; };
 		761A3726EDAD282D7C285F48 /* YakinWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 355523B454AD5FE345E476F3 /* YakinWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		91DF461ED7DE28D26EF897E6 /* YakinAPI in Frameworks */ = {isa = PBXBuildFile; productRef = B5021F705C715750515C129F /* YakinAPI */; };
 		D262959ACD09DAAE218AB9D1 /* YakinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1C824F406017774B5910A852 /* YakinKit */; };
 		DCB4539DC1EF55F674EFABCB /* YakinKit in Frameworks */ = {isa = PBXBuildFile; productRef = D14E31D5BC09F6084F031EC3 /* YakinKit */; };
 		F6F723D3FB950E65F414870D /* YakinUI in Frameworks */ = {isa = PBXBuildFile; productRef = BCCFD24689248F929D1D2F88 /* YakinUI */; };
@@ -93,6 +95,8 @@
 			files = (
 				D262959ACD09DAAE218AB9D1 /* YakinKit in Frameworks */,
 				F6F723D3FB950E65F414870D /* YakinUI in Frameworks */,
+				6DA0FC5A63D2EDB3F9734BF9 /* YakinFeatures in Frameworks */,
+				91DF461ED7DE28D26EF897E6 /* YakinAPI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -195,6 +199,8 @@
 			packageProductDependencies = (
 				1C824F406017774B5910A852 /* YakinKit */,
 				BCCFD24689248F929D1D2F88 /* YakinUI */,
+				5A4516EFED6148EB02662F68 /* YakinFeatures */,
+				B5021F705C715750515C129F /* YakinAPI */,
 			);
 			productName = Yakin;
 			productReference = AB6A811953186A16F7CEAE1D /* Yakin.app */;
@@ -645,6 +651,14 @@
 		1C824F406017774B5910A852 /* YakinKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = YakinKit;
+		};
+		5A4516EFED6148EB02662F68 /* YakinFeatures */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinFeatures;
+		};
+		B5021F705C715750515C129F /* YakinAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YakinAPI;
 		};
 		B58CB10EA9792092C00F92B7 /* YakinKit */ = {
 			isa = XCSwiftPackageProductDependency;

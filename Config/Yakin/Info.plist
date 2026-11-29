@@ -18,17 +18,36 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.yakin</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>yakin</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Sevgiline fotoğraf göndermek için kamerayı kullanır.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Anılarınızı fotoğraf arşivine kaydetmek için kullanılır.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
@@ -40,6 +59,8 @@
 	</array>
 	<key>YakinAppGroupIdentifier</key>
 	<string>$(YAKIN_APP_GROUP)</string>
+	<key>YakinAppStoreURL</key>
+	<string>$(APP_STORE_URL)</string>
 	<key>YakinKeychainAccessGroup</key>
 	<string>$(YAKIN_KEYCHAIN_GROUP)</string>
 	<key>YakinSupabaseAnonKey</key>

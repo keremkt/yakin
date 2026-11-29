@@ -70,10 +70,20 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - remote-notification
+        CFBundleURLTypes:
+          - CFBundleURLName: app.yakin
+            CFBundleURLSchemes:
+              - yakin
+        # Turkish base values; translations live in Yakin/Resources/InfoPlist.xcstrings.
+        NSCameraUsageDescription: Sevgiline fotoğraf göndermek için kamerayı kullanır.
+        NSPhotoLibraryAddUsageDescription: Anılarınızı fotoğraf arşivine kaydetmek için kullanılır.
         YakinAppGroupIdentifier: $(YAKIN_APP_GROUP)
         YakinKeychainAccessGroup: $(YAKIN_KEYCHAIN_GROUP)
         YakinSupabaseURL: $(SUPABASE_URL)
         YakinSupabaseAnonKey: $(SUPABASE_ANON_KEY)
+        YakinAppStoreURL: $(APP_STORE_URL)
     entitlements:
       path: Config/Yakin/Yakin.entitlements
       properties:
@@ -81,6 +91,10 @@ targets:
           - $(YAKIN_APP_GROUP)
         keychain-access-groups:
           - $(YAKIN_KEYCHAIN_GROUP)
+        com.apple.developer.applesignin:
+          - Default
+        # Xcode switches this to "production" when exporting for TestFlight / App Store.
+        aps-environment: development
     dependencies:
       - target: YakinWidgets
       - target: YakinNotificationService
@@ -88,6 +102,8 @@ targets:
         products:
           - YakinKit
           - YakinUI
+          - YakinFeatures
+          - YakinAPI
 
   YakinWidgets:
     type: app-extension
@@ -121,6 +137,8 @@ targets:
           - $(YAKIN_APP_GROUP)
         keychain-access-groups:
           - $(YAKIN_KEYCHAIN_GROUP)
+        # WidgetKit push updates (iOS 26) need the Push Notifications capability on the extension.
+        aps-environment: development
     dependencies:
       - package: YakinKit
         products:
