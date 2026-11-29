@@ -9,7 +9,7 @@ extension View {
     @ViewBuilder
     func yakinGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
         if #available(iOS 26.0, *) {
-            glassEffect(interactive ? Glass.regular.interactive() : Glass.regular, in: shape)
+            glassEffect(interactive ? Glass.regular.interactive(true) : Glass.regular, in: shape)
         } else {
             background(.ultraThinMaterial, in: shape)
         }
