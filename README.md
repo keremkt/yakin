@@ -7,7 +7,7 @@
 | Klasör | İçerik |
 |---|---|
 | `Yakin/` | Ana uygulama (SwiftUI). `App/`, `DesignSystem/`, `Features/`, `Resources/` |
-| `YakinWidgets/` | Widget extension. Şimdilik partner widget'ı (small, medium, large) |
+| `YakinWidgets/` | Widget extension: partner widget'ı (small, medium, large), kilit ekranı widget'ları, iOS 26 push handler |
 | `YakinNotificationService/` | Notification Service Extension: thumbnail indirir, widget'ı günceller |
 | `YakinKit/` | Yerel Swift paketi. `YakinKit`: modeller, `AppGroupStore`, push payload, tarih mantığı. `YakinUI`: renk, tipografi, `NoteCardView`. `YakinFeatures`: SwiftUI'sız view model'ler ve bellek içi backend. `YakinAPI`: supabase-swift istemcisi (yalnızca uygulamada) |
 | `Config/` | `Base.xcconfig`, git'e girmeyen `Config.xcconfig`, Info.plist ve entitlements dosyaları |
@@ -18,7 +18,6 @@
 ## İlk kurulum (Mac)
 
 Ayrıntılı adımlar (APNs anahtarı, Supabase secret'ları, webhook'lar): [docs/SETUP.md](docs/SETUP.md).
-
 
 1. Xcode 26 veya üstü kur.
 2. Kişisel ayar dosyasını oluştur:
@@ -40,7 +39,7 @@ xcodegen generate
 
 1. Uygulamayı cihaza veya simülatöre kur ve bir kez aç.
 2. Ana ekrana "Yakın · Sevgilinden" widget'ını ekle. "Sevgilini davet et" boş durumu görünmeli.
-3. Uygulamada **Widget demosu** ekranına gir.
+3. Uygulamada **Biz → Ayarlar (dişli) → Widget demosu** ekranına gir (yalnızca Debug derlemede).
 4. **Örnek not gönder**: widget birkaç saniye içinde kâğıt rengi notu gösterir.
 5. **Örnek fotoğraf gönder**: widget fotoğrafı tam ekran gösterir. Saat damgası her basışta değişir, böylece güncellemenin geldiği görülür.
 6. **Partner bekleniyor**, **Eşleşmiş, gönderi yok** ve **Widget verisini temizle** butonlarıyla diğer durumları dene.
@@ -69,7 +68,7 @@ YAKIN_INTEGRATION_URL=http://127.0.0.1:54321 YAKIN_INTEGRATION_ANON_KEY=<anon ke
 
 Supabase anahtarları girilmeden uygulama **demo modunda** çalışır (bellek içi backend).
 
-Xcode'da `Yakin` scheme'inde ⌘U da YakinKit testlerini çalıştırır. GitHub Actions (`.github/workflows/ci.yml`) üçünü de çalıştırır.
+Xcode'da `Yakin` scheme'inde ⌘U da YakinKit testlerini çalıştırır. GitHub Actions (`.github/workflows/ci.yml`) hepsini çalıştırır ve iOS projesini derler.
 
 ## Supabase'e yükleme
 
