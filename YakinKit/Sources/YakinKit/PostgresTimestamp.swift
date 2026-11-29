@@ -86,6 +86,29 @@ public enum PostgresTimestamp {
         return base.addingTimeInterval(fraction - Double(offsetSeconds))
     }
 
+    /// Formats with microsecond precision in UTC, e.g. `2026-11-28T21:15:30.123456Z`.
+    ///
+    /// Postgres stores microseconds; ISO8601DateFormatter (used by supabase-swift for filter
+    /// values) keeps only milliseconds and can round a cursor *up*, so `created_at < cursor`
+    /// would return the cursor row again (duplicate items when paging).
+    public static func string(from date: Date) -> String {
+        let totalMicros = (date.timeIntervalSince1970 * 1_000_000).rounded()
+        var seconds = (totalMicros / 1_000_000).rounded(.down)
+        var micros = Int(totalMicros - seconds * 1_000_000)
+        if micros >= 1_000_000 {
+            seconds += 1
+            micros -= 1_000_000
+        }
+        let components = utcCalendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Date(timeIntervalSince1970: seconds))
+        func pad(_ value: Int?, _ width: Int) -> String {
+            let string = String(value ?? 0)
+            return String(repeating: "0", count: max(0, width - string.count)) + string
+        }
+        return "\(pad(components.year, 4))-\(pad(components.month, 2))-\(pad(components.day, 2))T"
+            + "\(pad(components.hour, 2)):\(pad(components.minute, 2)):\(pad(components.second, 2))."
+            + "\(pad(micros, 6))Z"
+    }
+
     private static let utcCalendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!

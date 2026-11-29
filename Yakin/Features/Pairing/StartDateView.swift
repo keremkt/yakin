@@ -27,7 +27,8 @@ struct StartDateView: View {
                     .foregroundStyle(YakinColor.accent)
                     .contentTransition(.numericText(value: Double(days)))
                     .animation(.spring(duration: 0.35), value: days)
-                Text("onboarding.date.counter.suffix \(days)")
+                // Plural without the number in the text: separate keys (Xcode rejects plural variations here).
+                Text(days == 1 ? LocalizedStringKey("onboarding.date.counter.suffix.one") : LocalizedStringKey("onboarding.date.counter.suffix.other"))
                     .font(YakinFont.headline)
                     .foregroundStyle(YakinColor.textSecondary)
             }

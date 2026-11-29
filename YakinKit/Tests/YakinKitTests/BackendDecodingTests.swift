@@ -17,6 +17,18 @@ import Testing
         #expect(PostgresTimestamp.parse("2026-11-28T21:15:30") == expected, "no offset means UTC")
     }
 
+    @Test func formatsWithMicrosecondsAndRoundTrips() throws {
+        let raw = "2026-11-28T21:15:30.123456+00:00"
+        let date = try #require(PostgresTimestamp.parse(raw))
+        #expect(PostgresTimestamp.string(from: date) == "2026-11-28T21:15:30.123456Z")
+        #expect(PostgresTimestamp.parse(PostgresTimestamp.string(from: date)) .map { abs($0.timeIntervalSince(date)) < 0.000_001 } == true)
+        // A millisecond formatter would round .999600 up to the next second.
+        let nearSecond = try #require(PostgresTimestamp.parse("2026-11-28T21:15:30.999600Z"))
+        #expect(PostgresTimestamp.string(from: nearSecond) == "2026-11-28T21:15:30.999600Z")
+        let carry = try #require(PostgresTimestamp.parse("2026-12-31T23:59:59.9999996Z"))
+        #expect(PostgresTimestamp.string(from: carry) == "2027-01-01T00:00:00.000000Z")
+    }
+
     @Test(arguments: ["", "2026-11-28", "2026-13-01T00:00:00Z", "2026-11-28T25:00:00Z", "2026-11-28T21:15:30.Z", "2026-11-28T21:15:30+0", "2026-11-28T21:15:30Zjunk"])
     func rejectsGarbage(_ s: String) {
         #expect(PostgresTimestamp.parse(s) == nil)

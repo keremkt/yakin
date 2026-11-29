@@ -1300,7 +1300,7 @@
         }
       }
     },
-    "onboarding.date.counter.suffix %lld": {
+    "onboarding.date.counter.suffix.one": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
@@ -1310,21 +1310,26 @@
           }
         },
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "day"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "days"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "day"
+          }
+        }
+      }
+    },
+    "onboarding.date.counter.suffix.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gün"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
           }
         }
       }

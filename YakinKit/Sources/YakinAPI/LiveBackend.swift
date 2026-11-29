@@ -141,7 +141,8 @@ public final class LiveBackend: BackendClient {
     public func fetchPosts(coupleID: UUID, before: Date?, limit: Int) async throws -> [Post] {
         var query = client.from("posts").select(Self.postColumns).eq("couple_id", value: coupleID)
         if let before {
-            query = query.lt("created_at", value: before)
+            // Microsecond cursor: see PostgresTimestamp.string(from:).
+            query = query.lt("created_at", value: PostgresTimestamp.string(from: before))
         }
         return try await query.order("created_at", ascending: false).limit(limit).execute().value
     }

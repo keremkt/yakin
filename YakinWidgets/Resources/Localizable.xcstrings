@@ -252,7 +252,7 @@
         }
       }
     },
-    "widget.lockDays.unit %lld": {
+    "widget.lockDays.unit.one": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
@@ -262,21 +262,26 @@
           }
         },
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "day"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "days"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "day"
+          }
+        }
+      }
+    },
+    "widget.lockDays.unit.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gün"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
           }
         }
       }

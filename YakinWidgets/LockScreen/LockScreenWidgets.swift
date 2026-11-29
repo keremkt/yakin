@@ -137,7 +137,7 @@ struct LockScreenDaysView: View {
                         .font(.system(.title3, design: .rounded, weight: .bold).monospacedDigit())
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
-                    Text("widget.lockDays.unit \(days)")
+                    Text(days == 1 ? LocalizedStringKey("widget.lockDays.unit.one") : LocalizedStringKey("widget.lockDays.unit.other"))
                         .font(.system(size: 9, weight: .semibold))
                         .textCase(.uppercase)
                 }
