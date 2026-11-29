@@ -6,8 +6,10 @@ extension View {
     ///
     /// Use only for floating controls (shutter bar, mode picker). Never on photos or notes:
     /// content stays sharp and full color (CLAUDE.md §5.4).
+    /// `nonisolated` like SwiftUI's own modifiers, so it also works inside builder closures
+    /// that are not main-actor isolated (e.g. PhotosPicker's label).
     @ViewBuilder
-    func yakinGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
+    nonisolated func yakinGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
         if #available(iOS 26.0, *) {
             glassEffect(interactive ? Glass.regular.interactive(true) : Glass.regular, in: shape)
         } else {
