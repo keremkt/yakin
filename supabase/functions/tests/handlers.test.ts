@@ -29,7 +29,10 @@ Deno.test("new photo: alert to every recipient device, widget push where registe
   assertEquals(result, { status: "done", push: { sent: 2, failed: 0, widgetPushes: 1, removedTokens: 0 } });
   assertEquals(store.signed, [`couples/${samplePhoto.couple_id}/posts/${samplePhoto.id}/thumb.jpg@${THUMBNAIL_URL_TTL_SECONDS}`]);
 
-  const alerts = apns.requests.filter((r) => r.headers["apns-push-type"] === "alert");
+  // Requests run in parallel, so compare without relying on order.
+  const alerts = apns.requests
+    .filter((r) => r.headers["apns-push-type"] === "alert")
+    .sort((a, b) => a.url.localeCompare(b.url));
   assertEquals(alerts.map((r) => r.url), [
     "https://api.push.apple.com/3/device/aa11",
     "https://api.sandbox.push.apple.com/3/device/bb22",
