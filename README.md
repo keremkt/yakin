@@ -8,13 +8,17 @@
 |---|---|
 | `Yakin/` | Ana uygulama (SwiftUI). `App/`, `DesignSystem/`, `Features/`, `Resources/` |
 | `YakinWidgets/` | Widget extension. Şimdilik partner widget'ı (small, medium, large) |
-| `YakinNotificationService/` | Notification Service Extension (Faz 0'da iskelet) |
-| `YakinKit/` | Yerel Swift paketi. `YakinKit`: modeller, `AppGroupStore`, tarih mantığı (Linux'ta da derlenir). `YakinUI`: renk, tipografi, `NoteCardView` |
+| `YakinNotificationService/` | Notification Service Extension: thumbnail indirir, widget'ı günceller |
+| `YakinKit/` | Yerel Swift paketi. `YakinKit`: modeller, `AppGroupStore`, push payload, tarih mantığı. `YakinUI`: renk, tipografi, `NoteCardView`. `YakinFeatures`: SwiftUI'sız view model'ler ve bellek içi backend. `YakinAPI`: supabase-swift istemcisi (yalnızca uygulamada) |
 | `Config/` | `Base.xcconfig`, git'e girmeyen `Config.xcconfig`, Info.plist ve entitlements dosyaları |
-| `supabase/` | Migration'lar, RLS, RPC'ler, pgTAP testleri |
+| `supabase/` | Migration'lar, RLS, RPC'ler, Edge Function'lar, pgTAP + Deno testleri, uçtan uca test (`supabase/e2e`) |
+| `docs/SETUP.md` | Apple, Supabase ve Xcode'da elle yapılacaklar, iki cihazla kabul testi |
 | `project.yml` | XcodeGen tanımı. `Yakin.xcodeproj` bundan üretilir |
 
 ## İlk kurulum (Mac)
+
+Ayrıntılı adımlar (APNs anahtarı, Supabase secret'ları, webhook'lar): [docs/SETUP.md](docs/SETUP.md).
+
 
 1. Xcode 26 veya üstü kur.
 2. Kişisel ayar dosyasını oluştur:
@@ -54,7 +58,16 @@ swift test --package-path YakinKit
 supabase start -x realtime,studio,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta,imgproxy
 supabase test db
 supabase db lint --level warning
+
+# Edge Function testleri
+deno test --allow-read supabase/functions/tests
+
+# supabase-swift istemcisinin yerel stack'e karşı entegrasyon testi
+YAKIN_INTEGRATION_URL=http://127.0.0.1:54321 YAKIN_INTEGRATION_ANON_KEY=<anon key> \
+  swift test --package-path YakinKit --filter LiveBackendIntegrationTests
 ```
+
+Supabase anahtarları girilmeden uygulama **demo modunda** çalışır (bellek içi backend).
 
 Xcode'da `Yakin` scheme'inde ⌘U da YakinKit testlerini çalıştırır. GitHub Actions (`.github/workflows/ci.yml`) üçünü de çalıştırır.
 

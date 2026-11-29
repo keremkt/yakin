@@ -259,18 +259,18 @@ Ayarlar'da çift onaylı bir akış. "Anıları indir" seçeneği sunulur, ardı
 ### Faz 1: Çekirdek döngü (MVP)
 **Amaç:** Bir fotoğrafın partnerin ana ekranında belirdiği ilk "vay be" anı.
 
-- [ ] `[DAVET]` Sign in with Apple ve profil oluşturma
-- [ ] `[DAVET]` Eşleşme: 6 karakterli kod, paylaşım sayfası (hazır metin, kod ve App Store linki), kodla katılma, ilişki başlangıç tarihi
-- [ ] `[DAVET]` Partner bekleme ekranı (bölüm 6.2)
-- [ ] Kamera ekranı: fotoğraf çekme ve galeriden seçme, kısa altyazı (en fazla 40 karakter), gönderim
-- [ ] Not modu: renkli kâğıt kartı üzerinde metin
-- [ ] Gönderen cihazda thumbnail üretimi ve Storage'a yükleme
-- [ ] Widget güncelleme hattının tamamı (bölüm 4.3): Edge Function, APNs, NSE ve iOS 26+ WidgetKit push
-- [ ] **Partner widget'ı** (small, medium, large): son gönderi, gönderen adı ve göreli zaman ("2 dk önce")
-- [ ] **Kilit ekranı widget'ları:** rectangular ("📷 Elif yeni bir fotoğraf gönderdi" veya son not) ve circular (gün sayısı)
-- [ ] Widget kurulum rehberi ve kurulum algılama
-- [ ] Anılar: basit grid
-- [ ] Ayarlar: eşleşmeyi bitir, hesabı sil, bildirim tercihleri
+- [x] `[DAVET]` Sign in with Apple ve profil oluşturma
+- [x] `[DAVET]` Eşleşme: 6 karakterli kod, paylaşım sayfası (hazır metin, kod ve App Store linki), kodla katılma, ilişki başlangıç tarihi
+- [x] `[DAVET]` Partner bekleme ekranı (bölüm 6.2)
+- [x] Kamera ekranı: fotoğraf çekme ve galeriden seçme, kısa altyazı (en fazla 40 karakter), gönderim
+- [x] Not modu: renkli kâğıt kartı üzerinde metin
+- [x] Gönderen cihazda thumbnail üretimi ve Storage'a yükleme
+- [x] Widget güncelleme hattının tamamı (bölüm 4.3): Edge Function, APNs, NSE ve iOS 26+ WidgetKit push
+- [x] **Partner widget'ı** (small, medium, large): son gönderi, gönderen adı ve göreli zaman ("2 dk önce")
+- [x] **Kilit ekranı widget'ları:** rectangular ("📷 Elif yeni bir fotoğraf gönderdi" veya son not) ve circular (gün sayısı)
+- [x] Widget kurulum rehberi ve kurulum algılama
+- [x] Anılar: basit grid
+- [x] Ayarlar: eşleşmeyi bitir, hesabı sil, bildirim tercihleri
 
 **Kabul kriterleri:** İki gerçek cihazda A fotoğraf gönderir. B'nin uygulaması kapalıyken bildirim gelir ve widget normal koşullarda saniyeler içinde güncellenir.
 
@@ -433,7 +433,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 | Faz | Durum | Tarih | Notlar |
 |---|---|---|---|
 | Faz 0: Altyapı | 🟡 Kod tamam, Mac'te derleme ve cihaz testi bekliyor | 2026-11-28 | Aşağıdaki Faz 0 notlarına bak |
-| Faz 1: Çekirdek döngü | ⬜ Başlanmadı | | |
+| Faz 1: Çekirdek döngü | 🟡 Kod tamam, iki cihazla kabul testi bekliyor | 2026-11-29 | Aşağıdaki Faz 1 notlarına bak |
 | Faz 2: Bağ ve alışkanlık | ⬜ Başlanmadı | | |
 | Faz 3: Viral motor | ⬜ Başlanmadı | | |
 | Faz 4: Gelir | ⬜ Başlanmadı | | |
@@ -462,6 +462,25 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 - Uygulama, widget ve NSE kodu henüz bir Apple SDK'sı ile derlenmedi. İlk derlemede çıkabilecek küçük hatalar Faz 1 başında düzeltilecek.
 - `glassEffect(_:in:)` (iOS 26) ve `Image.widgetAccentedRenderingMode(_:)` (iOS 18) Apple dokümanında var. `Glass.regular.interactive()` ayrıca doğrulanmadı; ilk derlemede kontrol edilecek (`DesignSystem/Glass.swift`). `WidgetPushHandler` ve iOS 27 widget ailesi henüz kullanılmadı (Faz 1 ve 3'te doğrulanacak).
 - Uygulama ikonu yer tutucudur (krem kalp, nar kırmızısı). Asıl katmanlı ikon Faz 5'te.
+
+### Faz 1 notları
+
+**Yapılanlar**
+- **Backend:** Gönderi eklenince ve çift durumu değişince pg_net webhook'ları Edge Function'ları çağırır (URL ve secret Vault'ta). `on-post-created` görünür bildirim (`mutable-content`, 15 dk'lık imzalı thumbnail URL'i) ve iOS 26 WidgetKit push gönderir, ölü token'ları siler. `on-couple-updated` "katıldı" bildirimi gönderir; eşleşme bitince medyayı siler ve iki telefona sessiz push atar. `delete-account` hesabı tamamen siler. APNs JWT'si WebCrypto ile imzalanır. Bildirim metinleri cihazda `loc-key` ile çözülür.
+- **YakinKit / YakinFeatures / YakinAPI:** Domain modelleri, push payload çözümleme, `SnapshotReducer`, `AppPhase`, `OnboardingStep`, davet kodu ve gönderi doğrulama, Türkçe iyelik eki ("Elif'in", "Burak'ın", "Ayşe'nin"). SwiftUI içermeyen view model'ler ve bellek içi backend. `LiveBackend` (supabase-swift 2.x, oturum paylaşımlı keychain'de).
+- **Uygulama:** Onboarding (Apple ile giriş, ad, davet/kod, tarih + canlı sayaç, bildirim izni, widget rehberi + algılama), bekleme ekranı ve konfeti. 3 sekme: AVFoundation kamera + galeri + not modu, 2 dokunuşta gönderim; aylık Anılar + tam ekran; Biz; Ayarlar (önizleme, anıları Fotoğraflar'a indir, iki onaylı eşleşme bitirme, çıkış, hesap silme). Push kaydı, `yakin://` derin linkleri. Supabase anahtarı yoksa demo modu.
+- **Widget'lar:** Kilit ekranı rectangular/inline ve circular. Tüm widget'larda derin link. iOS 26'da `WidgetPushHandler` var: token App Group'a yazılır, uygulama sunucuya iletir. NSE thumbnail'ı indirir, snapshot'ı günceller ve görseli bildirime ekler.
+- **Testler:** 95 Swift testi (Linux), 118 pgTAP, 21 Deno; payload'lar Swift ve TS arasında ortak fixture'larla sözleşme testinden geçiyor. `LiveBackend` yerel Supabase'e karşı entegrasyon testinden geçti. Gerçek stack + sahte APNs ile 24 adımlık uçtan uca senaryo geçti.
+- **Testlerin bulduğu hatalar (düzeltildi):** Profil oluştururken upsert RLS'e takılıyordu. Değişiklik olmasa da her yenilemede widget yeniden yükleniyordu (bütçe israfı).
+
+**Bilinçli ertelenenler**
+- **Widget'ın ağdan veri çekmesi (§4.3 adım 6):** Widget'ta oturum yenileme gerektiriyor. Faz 2'de "seni düşünüyorum" App Intent'i için zaten paylaşımlı oturum kurulacak, birlikte yapılacak. Şimdilik veri NSE ve uygulama tarafından yazılıyor.
+- **Partner bekleme ekranı:** Realtime yerine 5 sn'lik yoklama ve "katıldı" push'u kullanılıyor.
+- **App Store linki:** `APP_STORE_URL` boşken davet mesajı yalnızca kodu içeriyor.
+
+**Doğrulanamayanlar (bu ortamda Xcode yok)**
+- SwiftUI ekranları, widget'lar ve NSE Apple SDK'sı ile derlenmedi. Paketlerdeki tüm mantık Linux'ta derlenip test edildi.
+- Doğrulanan API'ler: `WidgetPushHandler.pushTokenDidChange(_:widgets:)`, `.pushHandler(_:)` ve widget push başlıkları. `WidgetBundleBuilder`'da if/else olmadığı için iOS 26 seçimi giriş noktasında yapılıyor.
 
 **Açık kararlar / bekleyen sorular:**
 - Uygulamanın kesin adı ve bundle ID (şimdilik `BUNDLE_ID_PREFIX = com.yakinapp`)
