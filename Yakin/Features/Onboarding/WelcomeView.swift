@@ -33,6 +33,7 @@ struct WelcomeView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: YakinSpacing.s) {
+                if !environment.isDemo {
                 SignInWithAppleButton(.continue) { request in
                     nonce = AppleSignInNonce()
                     request.requestedScopes = [.fullName]
@@ -43,7 +44,8 @@ struct WelcomeView: View {
                 .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
                 .frame(height: 54)
                 .clipShape(.capsule)
-                .disabled(session.isWorking || environment.isDemo)
+                .disabled(session.isWorking)
+                }
 
                 if environment.isDemo {
                     Button("welcome.demo") {

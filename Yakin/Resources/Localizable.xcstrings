@@ -698,6 +698,142 @@
         }
       }
     },
+    "demo.partner.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir butona bas ve 5 saniye içinde ana ekrana dön. Elif'in gönderisi bildirimle birlikte widget'ında belirecek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a button and go to your Home Screen within 5 seconds. Elif's post appears on your widget with a notification."
+          }
+        }
+      }
+    },
+    "demo.partner.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not göndersin"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a note"
+          }
+        }
+      }
+    },
+    "demo.partner.note1": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seni çok özledim, akşam görüntülü konuşalım mı? 🌙"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed you so much, video call tonight? 🌙"
+          }
+        }
+      }
+    },
+    "demo.partner.note2": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günaydın! Bugün sınavım var, şans dile 🍀"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning! Exam today, wish me luck 🍀"
+          }
+        }
+      }
+    },
+    "demo.partner.note3": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an aklımdasın 💭"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on my mind right now 💭"
+          }
+        }
+      }
+    },
+    "demo.partner.photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf göndersin"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a photo"
+          }
+        }
+      }
+    },
+    "demo.partner.scheduled": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor… Şimdi ana ekrana dön!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending… Go to your Home Screen now!"
+          }
+        }
+      }
+    },
+    "demo.partner.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo: Elif'i canlandır"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo: play Elif"
+          }
+        }
+      }
+    },
     "demo.photo.caption": {
       "extractionState": "manual",
       "localizations": {

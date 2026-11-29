@@ -61,7 +61,12 @@ final class AppEnvironment {
 
         var backend: any BackendClient = InMemoryBackend()
         var isDemo = true
-        if let configuration, configuration.isBackendConfigured {
+        #if YAKIN_DEMO
+        let backendAllowed = false // Demo build: always the in-memory backend.
+        #else
+        let backendAllowed = true
+        #endif
+        if backendAllowed, let configuration, configuration.isBackendConfigured {
             do {
                 backend = try LiveBackend(configuration: configuration)
                 isDemo = false

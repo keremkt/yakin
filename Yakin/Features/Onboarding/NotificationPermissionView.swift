@@ -44,9 +44,12 @@ struct NotificationPermissionView: View {
         isAsking = true
         defer { isAsking = false }
         let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        #if !YAKIN_DEMO
+        // The demo build has no push entitlement; it uses local notifications only.
         if granted {
             UIApplication.shared.registerForRemoteNotifications()
         }
+        #endif
         onFinish()
     }
 }

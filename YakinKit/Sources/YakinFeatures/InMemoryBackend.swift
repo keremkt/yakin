@@ -220,15 +220,21 @@ public actor InMemoryBackend: BackendClient {
 
     /// The partner sends a post. Photos get a stored thumbnail and full image.
     @discardableResult
-    public func simulatePartnerPost(kind: PostKind = .note, caption: String? = "Akşam ararım 🌙", at date: Date = .now) -> Post? {
+    public func simulatePartnerPost(
+        kind: PostKind = .note,
+        caption: String? = "Akşam ararım 🌙",
+        noteStyle: NoteStyle = .peach,
+        image: Data? = nil,
+        at date: Date = .now
+    ) -> Post? {
         guard let couple, couple.status == .active, let me = userID, let partner = couple.partnerID(of: me) else { return nil }
         let id = UUID()
-        var post = Post(id: id, coupleID: couple.id, senderID: partner, kind: kind, caption: caption, noteStyle: kind == .note ? .peach : nil, createdAt: date)
+        var post = Post(id: id, coupleID: couple.id, senderID: partner, kind: kind, caption: caption, noteStyle: kind == .note ? noteStyle : nil, createdAt: date)
         if kind != .note {
             post.thumbPath = StoragePath.thumbnail(coupleID: couple.id, postID: id)
             post.mediaPath = StoragePath.fullImage(coupleID: couple.id, postID: id)
-            storage[post.thumbPath!] = Data("partner-thumb".utf8)
-            storage[post.mediaPath!] = Data("partner-full".utf8)
+            storage[post.thumbPath!] = image ?? Data("partner-thumb".utf8)
+            storage[post.mediaPath!] = image ?? Data("partner-full".utf8)
         }
         posts.append(post)
         return post

@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        #if !YAKIN_DEMO
         Task {
             // Permission is asked during onboarding; afterwards refresh the token on every launch.
             let settings = await UNUserNotificationCenter.current().notificationSettings()
@@ -20,6 +21,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 application.registerForRemoteNotifications()
             }
         }
+        #endif
         return true
     }
 

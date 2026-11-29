@@ -5,6 +5,7 @@ import YakinUI
 
 /// "Biz": counter and the couple. Streak, daily question and Wrapped arrive in later phases.
 struct UsView: View {
+    @Environment(AppEnvironment.self) private var environment
     @Environment(SessionModel.self) private var session
     @State private var showsDatePicker = false
 
@@ -14,6 +15,9 @@ struct UsView: View {
                 VStack(spacing: YakinSpacing.m) {
                     counterCard
                     coupleCard
+                    if environment.isDemo {
+                        DemoPartnerPanel()
+                    }
                 }
                 .padding(YakinSpacing.m)
             }
