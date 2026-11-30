@@ -432,8 +432,8 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 
 | Faz | Durum | Tarih | Notlar |
 |---|---|---|---|
-| Faz 0: Altyapı | 🟡 CI'da derleniyor, cihazda widget demosu bekliyor | 2026-11-29 | Aşağıdaki Faz 0 notlarına bak |
-| Faz 1: Çekirdek döngü | 🟡 Kod tamam, iki cihazla kabul testi bekliyor | 2026-11-29 | Aşağıdaki Faz 1 notlarına bak |
+| Faz 0: Altyapı | ✅ Tamamlandı (cihazda denendi) | 2026-11-30 | Aşağıdaki Faz 0 notlarına bak |
+| Faz 1: Çekirdek döngü | 🟡 Demo cihazda çalışıyor; iki cihazla gerçek test ücretli hesap bekliyor | 2026-11-30 | Aşağıdaki Faz 1 notlarına bak |
 | Faz 2: Bağ ve alışkanlık | ⬜ Başlanmadı | | |
 | Faz 3: Viral motor | ⬜ Başlanmadı | | |
 | Faz 4: Gelir | ⬜ Başlanmadı | | |
@@ -481,7 +481,7 @@ Kişisel içerik (fotoğraf, not, cevap metni) analitiğe **asla** gönderilmez.
 **Doğrulama durumu**
 - Repo: github.com/keremkt/yakin (private). CI'daki 4 işin hepsi yeşil: Linux Swift testleri; macOS'ta iOS derlemesi (uygulama, widget'lar ve NSE; Xcode 26.6) ve YakinKit testleri; pgTAP ve `LiveBackend` entegrasyon testi; Deno testleri.
 - İlk CI çalışmalarında bulunup düzeltilenler: sayfalama imlecinde milisaniye yuvarlaması (tekrar eden anılar), içinde sayı geçmeyen çoğul string'leri reddeden Xcode kuralı, PhotosPicker etiketinde actor izolasyonu.
-- Gerçek cihazda henüz çalıştırılmadı: kamera, push, widget güncellemesi ve Apple ile giriş bekliyor.
+- 2026-11-30: "Yakin Demo" şeması (ücretsiz Apple ID) kullanıcının iPhone'unda denendi: onboarding, kamera, not, anılar ve widget güncellemesi (yerel bildirimle) çalışıyor. Push, Apple ile giriş ve iki cihaz arası gönderim ücretli Apple Developer hesabı bekliyor.
 - Doğrulanan API'ler: `WidgetPushHandler.pushTokenDidChange(_:widgets:)`, `.pushHandler(_:)` ve widget push başlıkları. `WidgetBundleBuilder`'da if/else olmadığı için iOS 26 seçimi giriş noktasında yapılıyor.
 
 **Açık kararlar / bekleyen sorular:**
